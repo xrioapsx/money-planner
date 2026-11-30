@@ -1,0 +1,59 @@
+rules_version = '2';
+
+// Only signed-in family members can read or change a family book.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isMember(householdId) {
+      return signedIn()
+        && request.auth.uid in get(/databases/$(database)/documents/households/$(householdId)).data.members;
+    }
+
+    // Which family book a user belongs to — only the user can see or change their own entry.
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    // Invite codes: anyone signed in may look up one exact code (never list them all).
+    match /invites/{code} {
+      allow get: if signedIn();
+      allow create: if signedIn()
+        && request.auth.uid in getAfter(/databases/$(database)/documents/households/$(request.resource.data.householdId)).data.members;
+      allow delete: if isMember(resource.data.householdId);
+
+      // Proof that a user typed this code. Can only be written under a code that exists,
+      // so only someone who knows the code can create it.
+      match /joins/{uid} {
+        allow create, update: if signedIn() && request.auth.uid == uid
+          && exists(/databases/$(database)/documents/invites/$(code));
+      }
+    }
+
+    match /households/{householdId} {
+      allow read: if signedIn() && request.auth.uid in resource.data.members;
+
+      // The creator must be the only member.
+      allow create: if signedIn() && request.resource.data.members == [request.auth.uid];
+
+      // Members may update the family book. Someone who is not a member yet may only add
+      // themselves, and only after proving they know this family's invite code.
+      allow update: if signedIn() && (
+        request.auth.uid in resource.data.members
+        || (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'memberEmails'])
+          && request.resource.data.members == resource.data.members.concat([request.auth.uid])
+          && existsAfter(/databases/$(database)/documents/invites/$(resource.data.inviteCode)/joins/$(request.auth.uid))
+        )
+      );
+
+      // Records, bills, estimates, goals, budgets & settings.
+      match /{collection}/{docId} {
+        allow read, write: if isMember(householdId);
+      }
+    }
+  }
+}

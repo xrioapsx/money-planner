@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "money-planner-tmp",
-    "slug": "money-planner-tmp",
+    "name": "Money Planner",
+    "slug": "money-planner",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -19,7 +19,19 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
-    }
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single",
+      "name": "Money Planner",
+      "shortName": "Money",
+      "themeColor": "#F8F6F2",
+      "backgroundColor": "#F8F6F2",
+      "description": "Family money planner"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sharing"
+    ],
+    "scheme": "moneyplanner"
   }
 }

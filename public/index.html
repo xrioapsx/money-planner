@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <!-- viewport-fit=cover + no zoom: behaves like a native app on iPhone -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <title>%WEB_TITLE%</title>
+    <!-- iPhone "Add to Home Screen": opens full screen with its own icon -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Money" />
+    <!-- %BASE_URL% is replaced by scripts/build-web.mjs (e.g. "/money-planner" on GitHub Pages) -->
+    <link rel="apple-touch-icon" href="%BASE_URL%/apple-touch-icon.png" />
+    <link rel="manifest" href="%BASE_URL%/manifest.json" />
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+        background-color: #f8f6f2;
+      }
+      body {
+        overflow: hidden;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  </head>
+
+  <body>
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <div id="root"></div>
+  </body>
+</html>
