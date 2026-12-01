@@ -1,6 +1,8 @@
-# Money Planner
+# KinStash
 
-A family money planner (Expo / React Native), used on iPhone as a Home Screen web app. Currency: Indonesian Rupiah (IDR).
+*Stash together. Stress less.*
+
+KinStash is a family money planner (Expo / React Native), used on iPhone as a Home Screen web app. Currency: Indonesian Rupiah (IDR).
 
 Data is stored in Firebase (shared family book with sign-in) once `src/lib/firebaseConfig.ts` is filled in; without it the app runs in local mode (this device only). **See [FAMILY-SETUP.md](FAMILY-SETUP.md) to set up Firebase, publish to GitHub Pages and install on iPhones.**
 

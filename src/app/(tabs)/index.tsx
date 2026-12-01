@@ -34,7 +34,7 @@ export default function Home() {
       <View style={ui.rowBetween}>
         <View>
           <Text style={{ color: colors.muted, fontSize: 14 }}>{monthLabel(month)}</Text>
-          <Text style={{ color: colors.text, fontSize: 26, fontWeight: '800' }}>Money Planner</Text>
+          <Text style={{ color: colors.text, fontSize: 26, fontWeight: '800' }}>KinStash</Text>
         </View>
         <Pressable onPress={() => router.push('/settings')} style={s.iconBtn} accessibilityLabel="Settings">
           <Ionicons name="settings-outline" size={22} color={colors.text} />

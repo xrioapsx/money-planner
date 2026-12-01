@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Money Planner",
+    "name": "KinStash",
     "slug": "money-planner",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -22,11 +22,11 @@
       "favicon": "./assets/favicon.png",
       "bundler": "metro",
       "output": "single",
-      "name": "Money Planner",
-      "shortName": "Money",
+      "name": "KinStash",
+      "shortName": "KinStash",
       "themeColor": "#F8F6F2",
       "backgroundColor": "#F8F6F2",
-      "description": "Family money planner"
+      "description": "KinStash: Stash together. Stress less."
     },
     "plugins": [
       "expo-router",

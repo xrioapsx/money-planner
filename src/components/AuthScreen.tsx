@@ -68,8 +68,8 @@ export function AuthScreen() {
           <View style={{ width: 72, height: 72, borderRadius: 22, backgroundColor: colors.heroBalance, alignItems: 'center', justifyContent: 'center' }}>
             <Ionicons name="wallet" size={36} color={colors.primaryText} />
           </View>
-          <Text style={{ fontSize: 26, fontWeight: '800', color: colors.text }}>Money Planner</Text>
-          <Text style={[ui.muted, { textAlign: 'center', fontSize: 14 }]}>Your family&apos;s money book, safely saved in the cloud.</Text>
+          <Text style={{ fontSize: 26, fontWeight: '800', color: colors.text }}>KinStash</Text>
+          <Text style={[ui.muted, { textAlign: 'center', fontSize: 14 }]}>Stash together. Stress less.</Text>
         </View>
         <Segmented<Mode>
           value={mode}

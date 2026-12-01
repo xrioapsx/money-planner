@@ -19,7 +19,7 @@ function Loading({ text }: { text?: string }) {
 
 function AppStack() {
   const { loaded } = useStore();
-  if (!loaded) return <Loading text="Loading your money book…" />;
+  if (!loaded) return <Loading text="Loading your stash…" />;
   const modal = { presentation: 'modal' as const };
   return (
     <Stack

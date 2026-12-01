@@ -1,7 +1,7 @@
 {
-  "name": "Money Planner",
-  "short_name": "Money",
-  "description": "Family money planner: records, monthly summary, bills, estimates, forecast and savings goals.",
+  "name": "KinStash",
+  "short_name": "KinStash",
+  "description": "Stash together. Stress less. Family money book: records, monthly summary, bills, estimates, forecast and savings goals.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",

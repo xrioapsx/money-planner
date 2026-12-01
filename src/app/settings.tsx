@@ -26,7 +26,7 @@ function Item({ icon, label, sub, onPress, danger, right }: { icon: IconName; la
 }
 
 async function shareInvite(familyName: string, code: string) {
-  const message = `Join our family money book "${familyName}" in Money Planner.\nFamily code: ${code}`;
+  const message = `Join our family money book "${familyName}" in KinStash.\nFamily code: ${code}`;
   if (Platform.OS === 'web') {
     const nav = globalThis.navigator as Navigator | undefined;
     if (nav?.share) {
@@ -156,7 +156,7 @@ export default function SettingsScreen() {
         />
       </Card>
       <Text style={[ui.muted, { textAlign: 'center' }]}>
-        Money Planner · {mode === 'cloud' ? 'data is saved in the cloud and synced to your family' : 'data is stored only on this device'}
+        KinStash · {mode === 'cloud' ? 'data is saved in the cloud and synced to your family' : 'data is stored only on this device'}
       </Text>
     </Screen>
   );

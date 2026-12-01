@@ -22,11 +22,11 @@ async function saveAndShare(filename: string, content: string, mimeType: string)
   file.create();
   file.write(content);
   if (!(await Sharing.isAvailableAsync())) throw new Error('Sharing is not available on this device');
-  await Sharing.shareAsync(file.uri, { mimeType, dialogTitle: 'Save your Money Planner data' });
+  await Sharing.shareAsync(file.uri, { mimeType, dialogTitle: 'Save your KinStash data' });
 }
 
 export function exportBackup(data: AppData) {
-  return saveAndShare(`money-planner-backup-${todayISO()}.json`, JSON.stringify(data, null, 2), 'application/json');
+  return saveAndShare(`kinstash-backup-${todayISO()}.json`, JSON.stringify(data, null, 2), 'application/json');
 }
 
 const csvCell = (v: string | number) => {
@@ -40,7 +40,7 @@ export function exportTransactionsCSV(data: AppData) {
     rows.push([t.date, t.type, getCategory(t.category).label, String(t.amount), t.note]);
   }
   const csv = rows.map((r) => r.map(csvCell).join(',')).join('\n');
-  return saveAndShare(`money-planner-transactions-${todayISO()}.csv`, csv, 'text/csv');
+  return saveAndShare(`kinstash-transactions-${todayISO()}.csv`, csv, 'text/csv');
 }
 
 /** Let the user pick a backup JSON. Returns null when cancelled; throws when the file is invalid. */

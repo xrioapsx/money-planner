@@ -17,11 +17,11 @@ export const emptyData = (): AppData => ({
 
 /** Coerce anything loaded from storage or a backup file into valid AppData. Throws if unusable. */
 export function normalizeData(raw: unknown): AppData {
-  if (!raw || typeof raw !== 'object') throw new Error('Not a Money Planner backup');
+  if (!raw || typeof raw !== 'object') throw new Error('Not a KinStash backup');
   const r = raw as Partial<AppData>;
   const arr = <T,>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
   if (!Array.isArray(r.transactions) && !Array.isArray(r.goals) && !Array.isArray(r.recurring)) {
-    throw new Error('Not a Money Planner backup');
+    throw new Error('Not a KinStash backup');
   }
   return {
     version: 1,

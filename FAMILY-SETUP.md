@@ -1,4 +1,4 @@
-# Family setup guide
+# KinStash — family setup guide
 
 The app is hosted free on **GitHub Pages** and the family's data is stored free in **Firebase** (Google's cloud).
 
